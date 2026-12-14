@@ -1,3 +1,8 @@
+(function(){var id=window.PIXEL_ID;if(!id)return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init",String(id));fbq("track","PageView");
+if(document.getElementById("orderForm"))fbq("track","ViewContent",{content_name:document.title,currency:"VND"});
+})();
 (function(){
 var f=document.getElementById("orderForm");if(!f)return;
 var tong=document.getElementById("tong"),msg=document.getElementById("msg");
@@ -25,6 +30,6 @@ f.addEventListener("submit",function(e){e.preventDefault();
  if(!window.ORDER_URL){show(d,true);return}
  btn.disabled=true;msg.className="";msg.textContent="Đang gửi...";
  fetch(window.ORDER_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
- .then(function(){msg.textContent="";show(d,false);f.reset();upd();btn.disabled=false})
+ .then(function(){msg.textContent="";if(window.fbq)fbq("track","Lead",{value:Number(d.tong_tien),currency:"VND",content_name:d.san_pham});show(d,false);f.reset();upd();btn.disabled=false})
  .catch(function(){msg.className="err";msg.textContent="Chưa gửi được. Vui lòng thử lại hoặc gọi 0869.333.779.";btn.disabled=false});
 });})();
